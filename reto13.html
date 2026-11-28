@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>13. Galería de imágenes con miniaturas</title>
+  <style>
+    #imagenPrincipal {
+      width: 400px;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+    .miniaturas { display: flex; gap: 10px; }
+    .miniatura {
+      width: 90px;
+      height: 60px;
+      object-fit: cover;
+      cursor: pointer;
+      opacity: 0.6;
+      border: 3px solid transparent;
+      border-radius: 4px;
+    }
+    .miniatura.activa {
+      opacity: 1;
+      border-color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 id="tituloImagen">Montañas al amanecer</h2>
+  <img id="imagenPrincipal" src="https://picsum.photos" alt="Principal">
+
+  <div class="miniaturas">
+    <img class="miniatura activa" src="https://picsum.photos" data-titulo="Montañas al amanecer" alt="Miniatura 1">
+    <img class="miniatura" src="https://picsum.photos" data-titulo="Río en el valle" alt="Miniatura 2">
+    <img class="miniatura" src="https://picsum.photos" data-titulo="Cielo nublado sobre el mar" alt="Miniatura 3">
+    <img class="miniatura" src="https://picsum.photos" data-titulo="Cascada en el bosque" alt="Miniatura 4">
+  </div>
+
+  <script>
+    const imagenPrincipal = document.getElementById('imagenPrincipal');
+    const tituloImagen = document.getElementById('tituloImagen');
+    const miniaturas = document.querySelectorAll('.miniatura');
+    miniaturas.forEach((miniatura) => {
+      miniatura.addEventListener('click', () => {
+        miniaturas.forEach((m) => m.classList.remove('activa'));
+        miniatura.classList.add('activa');
+        imagenPrincipal.src = miniatura.src;
+        tituloImagen.textContent = miniatura.dataset.titulo;
+      });
+    });
+  </script>
+
+</body>
+</html>
