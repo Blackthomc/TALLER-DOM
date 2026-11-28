@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 7 - Verificador de contraseña</title>
+</head>
+<body>
+
+
+  <input type="password" id="inputClave" placeholder="Escribe tu contraseña">
+  <p id="mensajeAyuda"></p>
+
+  <script>
+
+    const inputClave=document.getElementById('inputClave');
+    const mensajeAyuda=document.getElementById('mensajeAyuda');
+    inputClave.addEventListener('input', function(){
+        const passw=inputClave.value;
+         const guardar=inputClave.value;
+         const longitud = inputClave.value.length;
+      if(longitud<6){
+     mensajeAyuda.textContent=`Hola, contraseña muy corta!`; 
+     mensajeAyuda.style.color = 'red'; 
+    }else if(longitud<=9){
+     console.log("Contraseña aceptable");
+     mensajeAyuda.textContent=`Hola, contraseña aceptable!`;
+     mensajeAyuda.style.color = 'gold'; 
+    }else {
+     console.log("Contraseña aceptable");
+     mensajeAyuda.textContent=`Hola, Contraseña fuerte`;
+     mensajeAyuda.style.color = 'green'; 
+    }
+});
+  </script>
+
+</body>
+</html>
