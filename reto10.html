@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>10. Semáforo interactivo</title>
+  <style>
+    .semaforo {
+      background: #222;
+      width: 90px;
+      padding: 15px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .luz {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #444;
+    }
+    .rojo-activo { background: #ff2a2a; box-shadow: 0 0 15px #ff2a2a; }
+    .amarillo-activo { background: #ffd700; box-shadow: 0 0 15px #ffd700; }
+    .verde-activo { background: #2ecc71; box-shadow: 0 0 15px #2ecc71; }
+  </style>
+</head>
+<body>
+
+  <div class="semaforo">
+    <div id="luzRoja" class="luz"></div>
+    <div id="luzAmarilla" class="luz"></div>
+    <div id="luzVerde" class="luz"></div>
+  </div>
+  <button id="btnRojo">Rojo</button>
+  <button id="btnAmarillo">Amarillo</button>
+  <button id="btnVerde">Verde</button>
+  <h2 id="estado">Selecciona una luz</h2>
+  <script>
+    const luzRoja = document.getElementById('luzRoja');
+    const luzAmarilla = document.getElementById('luzAmarilla');
+    const luzVerde = document.getElementById('luzVerde');
+    const estado = document.getElementById('estado');
+    function apagarTodas() {
+      luzRoja.className = 'luz';
+      luzAmarilla.className = 'luz';
+      luzVerde.className = 'luz';
+    }
+    document.getElementById('btnRojo').addEventListener('click', () => {
+      apagarTodas();
+      luzRoja.classList.add('rojo-activo');
+      estado.textContent = 'Detente';
+    });
+    document.getElementById('btnAmarillo').addEventListener('click', () => {
+      apagarTodas();
+      luzAmarilla.classList.add('amarillo-activo');
+      estado.textContent = 'Precaución';
+    });
+    document.getElementById('btnVerde').addEventListener('click', () => {
+      apagarTodas();
+      luzVerde.classList.add('verde-activo');
+      estado.textContent = 'Puedes avanzar';
+    });
+  </script>
+</body>
+</html>
