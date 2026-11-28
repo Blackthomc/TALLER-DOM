@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini-ejercicio</title>
+</head>
+<body>
+  <input type="text" id="cajaNombre" placeholder="Tu nombre">
+  <button id="btnSaludar">Saludar</button>
+  <p id="mensaje"></p>
+<script>
+  const cajaNombre = document.getElementById('cajaNombre');
+  const btnSaludar = document.getElementById('btnSaludar');
+  const mensaje = document.getElementById('mensaje'); 
+  btnSaludar.addEventListener('click', function () {
+    const nombre = cajaNombre.value; 
+    mensaje.textContent = `Hola, ${nombre}!`; 
+  });
+</script>
+
+
+</body>
+</html>
