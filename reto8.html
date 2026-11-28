@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 8 - Lista de compras</title>
+</head>
+<body>
+
+  <input type="text" id="inputProducto" placeholder="Escribe un producto">
+  <button id="btnAgregar">Agregar</button>
+  <p id="mensajeError" style="color: red;"></p>
+  <ul id="listaCompras"></ul>
+  <script>
+    const inputProducto = document.getElementById('inputProducto');
+    const btnAgregar = document.getElementById('btnAgregar');
+    const mensajeError = document.getElementById('mensajeError');
+    const listaCompras = document.getElementById('listaCompras');
+       btnAgregar.addEventListener('click', function() {
+       const producto =inputProducto.value.trim();
+       if(producto===''){
+        mensajeError.textContent='Escribe un producto antes de agregar';
+        return;
+       }else{
+        mensajeError.textContent='';
+       }
+    const nuevoLi=document.createElement('li'); /*Crear*/
+    nuevoLi.textContent='nuevo LI'
+    listaCompras.appendChild(nuevoLi);
+    inputProducto.value = '';
+    inputProducto.focus();
+       });
+  </script>
+
+</body>
+</html>
