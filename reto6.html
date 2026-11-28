@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de IMC</title>
+</head>
+<body>
+
+  <!-- Interfaz mínima -->
+  <input type="number" id="inputPeso" placeholder="Peso en kg (ej. 70)" step="0.1">
+  <input type="number" id="inputEstatura" placeholder="Estatura en metros (ej. 1.75)" step="0.01">
+  <button id="btnCalcular">Calcular IMC</button>
+  <p id="resultado"></p>
+
+  <script>
+    const inputPeso = document.getElementById('inputPeso');
+    const inputEstatura = document.getElementById('inputEstatura');
+    const btnCalcular = document.getElementById('btnCalcular');
+    const resultado = document.getElementById('resultado');
+
+    btnCalcular.addEventListener('click', function () {
+      
+      // 3. Leer y convertir ambos valores a número
+      const peso = Number(inputPeso.value);
+      const estatura = Number(inputEstatura.value);
+
+      // 4. Validar que ambos datos sean válidos (mayores a 0)
+      if (peso <= 0 || isNaN(peso)) {
+        resultado.textContent = 'Por favor, ingresa un peso válido en kilogramos.';
+        resultado.style.color = 'black';
+        return; // Detiene la función aquí para no calcular con datos malos
+      }
+
+      if (estatura <= 0 || isNaN(estatura)) {
+        resultado.textContent = 'Por favor, ingresa una estatura válida en metros.';
+        resultado.style.color = 'black';
+        return;
+      }
+
+      // 5. Aplicar la fórmula y redondear a 2 decimales con .toFixed(2) .tofixed se utiliza para redondear el valor a 2 decimales max
+      const imc = peso / (estatura * estatura);
+      resultado.textContent = `Tu IMC es ${imc.toFixed(2)}.`;
+
+      // 6. Reto extra: Cambiar el color según el rango de IMC
+      if (imc < 18.5) {
+        resultado.style.color = 'blue';   // Bajo peso
+      } else if (imc < 25) {
+        resultado.style.color = 'green';  // Peso normal
+      } else if (imc < 30) {
+        resultado.style.color = 'orange'; // Sobrepeso
+      } else {
+        resultado.style.color = 'red';    // Obesidad
+      }
+
+    });
+  </script>
+
+</body>
+</html>
