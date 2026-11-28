@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>11. Formulario de registro con validación</title>
+  <style>
+    .campo { margin-bottom: 15px; }
+    .error { color: red; font-size: 0.9em; margin: 4px 0 0; }
+    .exito { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <form id="formRegistro" novalidate>
+    <div class="campo">
+      <input type="text" id="nombre" placeholder="Nombre">
+      <p id="errorNombre" class="error"></p>
+    </div>
+
+    <div class="campo">
+      <input type="email" id="correo" placeholder="Correo electrónico">
+      <p id="errorCorreo" class="error"></p>
+    </div>
+
+    <div class="campo">
+      <input type="number" id="edad" placeholder="Edad">
+      <p id="errorEdad" class="error"></p>
+    </div>
+
+    <button type="submit">Registrarme</button>
+  </form>
+
+  <p id="mensajeExito" class="exito"></p>
+  <script>
+    const form = document.getElementById('formRegistro');
+    const nombre = document.getElementById('nombre');
+    const correo = document.getElementById('correo');
+    const edad = document.getElementById('edad');
+    const errorNombre = document.getElementById('errorNombre');
+    const errorCorreo = document.getElementById('errorCorreo');
+    const errorEdad = document.getElementById('errorEdad');
+    const mensajeExito = document.getElementById('mensajeExito');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorNombre.textContent = '';
+      errorCorreo.textContent = '';
+      errorEdad.textContent = '';
+      mensajeExito.textContent = '';
+      let esValido = true;
+      if (nombre.value.trim() === '') {
+        errorNombre.textContent = 'El nombre es obligatorio.';
+        esValido = false;
+      }
+      if (correo.value.trim() === '' || !correo.value.includes('@')) {
+        errorCorreo.textContent = 'Escribe un correo válido.';
+        esValido = false;
+      }
+      if (edad.value.trim() === '' || Number(edad.value) < 18) {
+        errorEdad.textContent = 'Debes tener al menos 18 años.';
+        esValido = false;
+      }
+      if (esValido) {
+        mensajeExito.textContent = 'Registro completado correctamente.';
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
