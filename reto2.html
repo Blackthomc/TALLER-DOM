@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador de clics</title>
+  <style>
+    #numero { font-size: 3rem; }
+    .verde  { color: green; }
+  </style>
+</head>
+<body>
+  <p><span id="numero">0</span></p>
+  <button id="sumar">Sumar clic</button>
+  <button id="reiniciar">Reiniciar</button>
+
+  <script>
+  const numero = document.getElementById('numero');
+  const botonSumar = document.getElementById('sumar');
+  const botonReiniciar = document.getElementById('reiniciar');
+let contador = 0;
+  function actualizarPantalla() {
+    numero.textContent = contador;
+
+    if (contador >= 10) {
+      numero.classList.add('verde');
+    } else {
+      numero.classList.remove('verde');
+    }
+  }
+botonSumar.addEventListener('click', function () {
+    contador += 1;
+    actualizarPantalla();
+  });
+    botonReiniciar.addEventListener('click', function () {
+    contador = 0;
+    actualizarPantalla();
+  });
+  </script>
+</body>
+</html>
