@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cambiador de color</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    label {
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    select {
+      padding: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .tarjeta {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #ffffff;
+      transition: background 0.3s;
+    }
+
+    /* Una clase por cada color disponible */
+    .azul     { background: #cfe8ff; }
+    .verde    { background: #d4f5d4; }
+    .amarillo { background: #fff6bf; }
+    .rosa     { background: #ffd6e8; }
+  </style>
+</head>
+<body>
+  <label for="color">Color de la tarjeta:</label>
+  <select id="color">
+    <option value="">Elige un color</option>
+    <option value="azul">Azul</option>
+    <option value="verde">Verde</option>
+    <option value="amarillo">Amarillo</option>
+    <option value="rosa">Rosa</option>
+  </select>
+
+  <div class="tarjeta" id="tarjeta">
+    <h2>Mi tarjeta</h2>
+    <p>Este texto no cambia, solo cambia el fondo de la tarjeta.</p>
+  </div>
+
+  <script>
+    // PASO 1: Seleccionar el select (#color) y la tarjeta (#tarjeta) con getElementById
+    const selectColor = document.getElementById('color');
+    const tarjeta = document.getElementById('tarjeta');
+
+    // PASO 2: Escuchar el evento 'change' sobre el select
+    selectColor.addEventListener('change', function() {
+      
+      // PASO 3: Dentro de la función, leer el value del select
+      const colorElegido = selectColor.value;
+
+      // PASO 4: Quitar el color anterior de la tarjeta
+      tarjeta.classList.remove('azul', 'verde', 'amarillo', 'rosa');
+
+      // PASO 5: Agregar la clase del color elegido, solo si el value no está vacío
+      if (colorElegido !== '') {
+        tarjeta.classList.add(colorElegido);
+      }
+    });
+  </script>
+</body>
+</html>
