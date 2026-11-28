@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 5 - Mensaje al presionar Enter</title>
+</head>
+<body>
+
+  <input type="text" id="inputTarea" placeholder="Escribe una tarea">
+  <p id="resultado"></p>
+
+  <script>
+    const inputTarea = document.getElementById('inputTarea');
+    const resultado = document.getElementById('resultado');
+    inputTarea.addEventListener('keydown', function(evento) {
+     if(evento.key ==='Enter'){
+        const tarea = inputTarea.value;
+        if(tarea.trim()!== ''){
+         resultado.textContent = `Nueva tarea: ${tarea}`;
+        }
+      inputTarea.value = '';
+     } 
+    });
+  </script>
+
+</body>
+</html>
