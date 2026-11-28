@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vista previa de texto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    #texto {
+      width: 100%;
+      padding: 0.6rem;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .tarjeta {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+    .tarjeta small {
+      color: #666;
+    }
+    #vista-previa {
+      margin: 0.5rem 0 0;
+      font-size: 1.3rem;
+      min-height: 1.5em;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <label for="texto">Escribe tu publicación</label>
+  <input type="text" id="texto" placeholder="¿Qué estás pensando?">
+
+  <div class="tarjeta">
+    <small>Vista previa</small>
+    <p id="vista-previa"></p>
+  </div>
+
+  <script>
+    const campo = document.getElementById('texto');
+    const vistaPrevia = document.getElementById('vista-previa');
+    campo.addEventListener('input', function () {
+      vistaPrevia.textContent = campo.value;
+    });
+  </script>
+</body>
+</html>
