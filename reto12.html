@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>12. Generador de tabla de multiplicar</title>
+  <style>
+    table { border-collapse: collapse; margin-top: 15px; width: 250px; }
+    th, td { border: 1px solid #333; padding: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <input type="number" id="numero" placeholder="Escribe un número">
+  <button id="btnGenerar">Generar tabla</button>
+  <p id="aviso" style="color: red;"></p>
+  <div id="contenedorTabla"></div>
+
+  <script>
+    const inputNumero = document.getElementById('numero');
+    const btnGenerar = document.getElementById('btnGenerar');
+    const aviso = document.getElementById('aviso');
+    const contenedor = document.getElementById('contenedorTabla');
+    btnGenerar.addEventListener('click', () => {
+      const valor = inputNumero.value.trim();
+      aviso.textContent = '';
+      contenedor.innerHTML = '';
+      if (valor === '' || isNaN(valor)) {
+        aviso.textContent = 'Por favor, escribe un número válido.';
+        return;
+      }
+      const num = Number(valor);
+      const tabla = document.createElement('table');
+      tabla.innerHTML = '<thead><tr><th>Operación</th><th>Resultado</th></tr></thead>';
+      const tbody = document.createElement('tbody');
+      for (let i = 1; i <= 10; i++) {
+        const fila = document.createElement('tr');
+        fila.innerHTML = `<td>${num} × ${i}</td><td>${num * i}</td>`;
+        tbody.appendChild(fila);
+      }
+      tabla.appendChild(tbody);
+      contenedor.appendChild(tabla);
+    });
+  </script>
+
+</body>
+</html>
