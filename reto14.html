@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>14. Calculadora de presupuesto</title>
+</head>
+<body>
+
+  <div>
+    <label>Presupuesto inicial: </label>
+    <input type="number" id="presupuestoInicial" value="0" min="0">
+  </div>
+  <br>
+  <div>
+    <input type="text" id="nombreGasto" placeholder="Nombre del gasto">
+    <input type="number" id="valorGasto" placeholder="Valor del gasto" min="1">
+    <button id="btnAgregarGasto">Agregar gasto</button>
+  </div>
+
+  <h3>Lista de gastos</h3>
+  <ul id="listaGastos"></ul>
+
+  <h3>Resumen</h3>
+  <p>Presupuesto inicial: $<span id="resumenInicial">0</span></p>
+  <p>Total gastado: $<span id="resumenGastado">0</span></p>
+  <p id="textoRestante">Dinero restante: $<span id="resumenRestante">0</span></p>
+  <p id="alertaPresupuesto" style="color: red; font-weight: bold;"></p>
+
+  <script>
+    const inputPresupuesto = document.getElementById('presupuestoInicial');
+    const inputNombre = document.getElementById('nombreGasto');
+    const inputValor = document.getElementById('valorGasto');
+    const btnAgregar = document.getElementById('btnAgregarGasto');
+    const listaGastos = document.getElementById('listaGastos');
+    const resumenInicial = document.getElementById('resumenInicial');
+    const resumenGastado = document.getElementById('resumenGastado');
+    const resumenRestante = document.getElementById('resumenRestante');
+    const textoRestante = document.getElementById('textoRestante');
+    const alertaPresupuesto = document.getElementById('alertaPresupuesto');
+    let totalGastado = 0;
+    function actualizarResumen() {
+      const inicial = Number(inputPresupuesto.value) || 0;
+      const restante = inicial - totalGastado;
+      resumenInicial.textContent = inicial;
+      resumenGastado.textContent = totalGastado;
+      resumenRestante.textContent = restante;
+      if (restante < 0) {
+        textoRestante.style.color = 'red';
+        alertaPresupuesto.textContent = 'Has superado tu presupuesto';
+      } else {
+        textoRestante.style.color = 'black';
+        alertaPresupuesto.textContent = '';
+      }
+    }
+    inputPresupuesto.addEventListener('input', actualizarResumen);
+    btnAgregar.addEventListener('click', () => {
+      const nombre = inputNombre.value.trim();
+      const valor = Number(inputValor.value);
+      if (nombre === '' || isNaN(valor) || valor <= 0) return;
+      const li = document.createElement('li');
+      li.textContent = `${nombre}: $${valor}`;
+      listaGastos.appendChild(li);
+      totalGastado += valor;
+      actualizarResumen();
+      inputNombre.value = '';
+      inputValor.value = '';
+      inputNombre.focus();
+    });
+  </script>
+
+</body>
+</html>
