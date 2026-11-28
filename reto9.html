@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarjeta de perfil en vivo</title>
+  <style>
+    .tarjeta {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .tarjeta img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <input type="text" id="inputNombre" placeholder="Escribe tu nombre"><br><br>
+    <input type="text" id="inputProfesion" placeholder="Escribe tu profesión"><br><br>
+    <input type="url" id="inputFoto" placeholder="Pega la URL de tu foto">
+  </div>
+
+  <div class="tarjeta">
+    <img id="tarjetaFoto" src="https://placeholder.com" alt="Foto de perfil">
+    <h2 id="tarjetaNombre">Tu nombre</h2>
+    <p id="tarjetaProfesion">Tu profesión</p>
+  </div>
+  <script>
+    const inputNombre = document.getElementById('inputNombre');
+    const inputProfesion = document.getElementById('inputProfesion');
+    const inputFoto = document.getElementById('inputFoto');  
+    const tarjetaFoto = document.querySelector("#tarjetaFoto");
+    const tarjetaNombre = document.querySelector("#tarjetaNombre");
+    const tarjetaProfesion = document.querySelector("#tarjetaProfesion");
+     inputNombre.addEventListener('input', function(){
+        tarjetaNombre.textContent=inputNombre.value || 'Tu nombre';
+     });
+    inputProfesion.addEventListener('input', function(){
+      tarjetaProfesion.textContent=inputProfesion.value || 'Tu profesión';
+     });
+    inputFoto.addEventListener('input', function() {
+      tarjetaFoto.src = inputFoto.value || 'https://placeholder.com';
+    });
+  </script>
+</body>
+</html>
